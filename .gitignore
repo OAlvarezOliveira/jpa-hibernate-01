@@ -1,0 +1,7 @@
+# Maven / Eclipse
+target/
+bin/
+
+# CodeGraph/Engram — índices locales, no versionar
+.engram/
+.codegraph/
