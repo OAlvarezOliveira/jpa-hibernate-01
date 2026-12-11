@@ -9,14 +9,22 @@ import jakarta.persistence.Persistence;
 public class Eliminar {
 
 	public static void main(String[] args) {
+		long idEliminar = 5L;
+		boolean confirmarBorrado = true;
+
+		if (!confirmarBorrado) {
+		    System.out.println("Borrado desactivado");
+		    return;
+		}
+		
 		EntityManagerFactory emf = Persistence.createEntityManagerFactory("academiaPU");
 		EntityManager em = emf.createEntityManager();
-		long id = 2;
+
 
 		try {
 
 			em.getTransaction().begin();
-			Alumno alumnoEliminar = em.find(Alumno.class, id);
+			Alumno alumnoEliminar = em.find(Alumno.class, idEliminar);
 
 			if (alumnoEliminar == null) {
 				System.out.println("No existe un alumno con ese ID");
@@ -24,11 +32,15 @@ public class Eliminar {
 			} else {
 
 				em.remove(alumnoEliminar);
-				System.out.printf("Se ha eliminado el alumno con id: %d%n",id);
 
 
 			}
 			em.getTransaction().commit();
+			if (alumnoEliminar != null) {
+				System.out.printf("Se ha eliminado el alumno con id: %d%n",idEliminar);
+
+			} 
+
 
 		} catch (Exception e) {
 			if (em.getTransaction().isActive()) {
